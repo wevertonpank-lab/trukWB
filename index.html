@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truck Unloading WB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root { --p: #1e3a8a; --s: #10b981; --d: #ef4444; --bg: #f1f5f9; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding-bottom: 100px; color: #1e293b; }
+        .hero { background: var(--p); color: white; padding: 25px 15px; text-align: center; }
+        .hero h1 { margin: 0; font-size: 1.8rem; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .truck-icon { font-size: 2.5rem; display: inline-block; animation: drive 3s infinite linear; }
+        @keyframes drive { 0% { transform: translateX(-10px); } 50% { transform: translateX(10px); } 100% { transform: translateX(-10px); } }
+        .container { width: 94%; max-width: 500px; margin: auto; }
+        .card { background: #fff; padding: 20px; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-top: -20px; }
+        input, select { width: 100%; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.9rem; box-sizing: border-box; background: #f8fafc; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-add { padding: 16px; border: none; background: var(--p); color: #fff; font-weight: 800; border-radius: 14px; cursor: pointer; }
+        .btn-pdf { padding: 16px; border: none; background: #334155; color: #fff; font-weight: 800; border-radius: 14px; cursor: pointer; }
+        .rota-tag { background: #0f172a; color: #fff; padding: 10px; border-radius: 10px; font-weight: 900; margin: 30px 0 10px; text-align: center; }
+        .deliv { background: #fff; padding: 16px; border-radius: 18px; margin-bottom: 10px; display: flex; align-items: center; border: 1px solid #e2e8f0; }
+        .deliv.done { opacity: 0.4; filter: grayscale(1); border-left: 8px solid var(--s); }
+        .info { flex: 1; }
+        .info b { color: var(--p); font-size: 1.1rem; display: block; }
+        .info span { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+        .btns { display: flex; gap: 10px; }
+        .b { border: none; width: 45px; height: 45px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .b-ck { background: #f1f5f9; }
+        .b-ck.active { background: var(--s); color: #fff; }
+        .b-del { background: #fef2f2; color: var(--d); }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1><span class="truck-icon">🚚💨</span> TRUCK UNLOADING WB</h1>
+</div>
+
+<div class="container">
+    <div class="card">
+        <input type="date" id="data" onchange="load()">
+        <input type="text" id="cli" placeholder="NOME DO CLIENTE">
+        <input type="text" id="min" placeholder="Nº DA MINUTA">
+        
+        <select id="bai">
+            <option value="">SELECIONE O BAIRRO (INDIVIDUAL)</option>
+            <option value="CENTRO">CENTRO</option>
+            <option value="LARANJEIRAS">LARANJEIRAS</option>
+            <option value="BOM JARDIM">BOM JARDIM</option>
+            <option value="NOVA AÇAILÂNDIA">NOVA AÇAILÂNDIA</option>
+            <option value="JACU">JACU</option>
+            <option value="VILA MARANHÃO">VILA MARANHÃO</option>
+            <option value="SUNIL">SUNIL</option>
+            <option value="MATADOURO">MATADOURO</option>
+            <option value="BARRO AZUL">BARRO AZUL</option>
+            <option value="RESIDENCIAL HIRATA">RESIDENCIAL HIRATA</option>
+            <option value="COLINAS PARK">COLINAS PARK</option>
+            <option value="PORTO SEGURO">PORTO SEGURO</option>
+            <option value="LEOLAR">LEOLAR</option>
+            <option value="FLÁVIO DINO">FLÁVIO DINO</option>
+            <option value="UNIÃO">UNIÃO</option>
+            <option value="JARDIM GLÓRIA I">JARDIM GLÓRIA I</option>
+            <option value="JARDIM GLÓRIA II">JARDIM GLÓRIA II</option>
+            <option value="JARDIM GLÓRIA III">JARDIM GLÓRIA III</option>
+            <option value="JARDIM GLÓRIA CITY">JARDIM GLÓRIA CITY</option>
+            <option value="JARDIM DE ALAH">JARDIM DE ALAH</option>
+            <option value="JARDIM BRASIL">JARDIM BRASIL</option>
+            <option value="SARNEY FILHO">SARNEY FILHO</option>
+            <option value="GASTÃO VIEIRA">GASTÃO VIEIRA</option>
+            <option value="OURO VERDE">OURO VERDE</option>
+            <option value="CAPELOSA">CAPELOSA</option>
+            <option value="JARDIM AMÉRICA">JARDIM AMÉRICA</option>
+            <option value="VILA IPIRANGA">VILA IPIRANGA</option>
+            <option value="VILA SÃO FRANCISCO">VILA SÃO FRANCISCO</option>
+            <option value="BAIXÃO">BAIXÃO</option>
+            <option value="JARDIM BOA VISTA">JARDIM BOA VISTA (GETAT)</option>
+            <option value="VILA TANCREDO">VILA TANCREDO</option>
+            <option value="JARDIM AULÍDIA">JARDIM AULÍDIA</option>
+            <option value="ANA JÚLIA">ANA JÚLIA</option>
+            <option value="VILA ILDEMAR Q1-59">VILA ILDEMAR (SETOR 1)</option>
+            <option value="BRASIL NOVO">BRASIL NOVO</option>
+            <option value="BELA VISTA">BELA VISTA</option>
+            <option value="VILA ILDEMAR Q60-159">VILA ILDEMAR (SETOR 2)</option>
+            <option value="VILA ILDEMAR Q160-230">VILA ILDEMAR (SETOR 3)</option>
+            <option value="RESIDENCIAL TROPICAL">RESIDENCIAL TROPICAL</option>
+            <option value="PARQUE PLANALTO">PARQUE PLANALTO</option>
+            <option value="JK">JK</option>
+            <option value="COAB">COAB</option>
+            <option value="PARQUE DAS NAÇÕES">PARQUE DAS NAÇÕES</option>
+            <option value="PROGRESSO">PROGRESSO</option>
+            <option value="NOVO HORIZONTE">NOVO HORIZONTE</option>
+            <option value="BREJINHO">BREJINHO</option>
+            <option value="PLANO DA SERRA">PLANO DA SERRA</option>
+            <option value="NOVO PEQUIÁ">NOVO PEQUIÁ</option>
+            <option value="MASSARANDUBA">MASSARANDUBA</option>
+            <option value="PARQUE VITÓRIA">PARQUE VITÓRIA</option>
+            <option value="IBERÊ QUINTAL">IBERÊ QUINTAL</option>
+            <option value="PEQUIÁ">PEQUIÁ (GERAL)</option>
+        </select>
+        
+        <input type="text" id="rua" placeholder="NOME DA RUA">
+        <div style="display:flex; gap:8px">
+            <input type="number" id="qd" placeholder="QD">
+            <input type="number" id="lt" placeholder="LT">
+            <input type="text" id="nr" placeholder="Nº">
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-add" onclick="add()">SALVAR CARGA</button>
+            <button class="btn-pdf" onclick="gerarPDF()">GERAR PDF</button>
+        </div>
+    </div>
+    <div id="lista"></div>
+</div>
+
+<script>
+    const DB_URL = "https://acailog-default-rtdb.firebaseio.com/entregas.json";
+
+    const rMap = {
+        "CENTRO":"ROTA 1","LARANJEIRAS":"ROTA 2A","BOM JARDIM":"ROTA 2B","NOVA AÇAILÂNDIA":"ROTA 2C",
+        "JACU":"ROTA 3","VILA MARANHÃO":"ROTA 3","SUNIL":"ROTA 3","MATADOURO":"ROTA 3","BARRO AZUL":"ROTA 3","RESIDENCIAL HIRATA":"ROTA 3","COLINAS PARK":"ROTA 3","PORTO SEGURO":"ROTA 3","LEOLAR":"ROTA 3","FLÁVIO DINO":"ROTA 3","UNIÃO":"ROTA 3",
+        "JARDIM GLÓRIA I":"ROTA 4","JARDIM GLÓRIA II":"ROTA 4","JARDIM GLÓRIA III":"ROTA 4","JARDIM GLÓRIA CITY":"ROTA 4","JARDIM DE ALAH":"ROTA 4","JARDIM BRASIL":"ROTA 4","SARNEY FILHO":"ROTA 4","GASTÃO VIEIRA":"ROTA 4","OURO VERDE":"ROTA 4",
+        "CAPELOSA":"ROTA 5","JARDIM AMÉRICA":"ROTA 5","VILA IPIRANGA":"ROTA 5","VILA SÃO FRANCISCO":"ROTA 5","BAIXÃO":"ROTA 5",
+        "JARDIM BOA VISTA":"ROTA 6","VILA TANCREDO":"ROTA 6","JARDIM AULÍDIA":"ROTA 7",
+        "ANA JÚLIA":"ROTA 8","VILA ILDEMAR Q1-59":"ROTA 8",
+        "BRASIL NOVO":"ROTA 9","BELA VISTA":"ROTA 9","VILA ILDEMAR Q60-159":"ROTA 9",
+        "VILA ILDEMAR Q160-230":"ROTA 10",
+        "RESIDENCIAL TROPICAL":"ROTA 11","PARQUE PLANALTO":"ROTA 11","JK":"ROTA 11","COAB":"ROTA 11",
+        "PARQUE DAS NAÇÕES":"ROTA 12","PROGRESSO":"ROTA 12",
+        "NOVO HORIZONTE":"ROTA 13","BREJINHO":"ROTA 13",
+        "PLANO DA SERRA":"ROTA 14","NOVO PEQUIÁ":"ROTA 14",
+        "MASSARANDUBA":"ROTA 15","PARQUE VITÓRIA":"ROTA 15","IBERÊ QUINTAL":"ROTA 15",
+        "PEQUIÁ":"ROTA 16"
+    };
+
+    document.getElementById('data').value = new Date().toISOString().split('T')[0];
+    let dados = {};
+
+    async function load() {
+        const res = await fetch(DB_URL);
+        dados = await res.json() || {};
+        render();
+    }
+
+    async function add() {
+        const d = document.getElementById('data').value;
+        const b = document.getElementById('bai').value;
+        const cli = document.getElementById('cli').value;
+        if(!cli || !b) return alert("Preencha Cliente e Bairro!");
+
+        const n = {
+            id: Date.now(),
+            c: cli.toUpperCase(),
+            m: document.getElementById('min').value || "S/N",
+            b: b,
+            r: rMap[b] || "S/R",
+            rua: document.getElementById('rua').value.toUpperCase().trim(),
+            q: parseInt(document.getElementById('qd').value) || 0,
+            l: parseInt(document.getElementById('lt').value) || 0,
+            n: document.getElementById('nr').value || "-",
+            s: false
+        };
+
+        if(!dados[d]) dados[d] = [];
+        dados[d].push(n);
+        await fetch(DB_URL, { method: 'PUT', body: JSON.stringify(dados) });
+        ['cli','min','rua','qd','lt','nr'].forEach(i => document.getElementById(i).value='');
+        load();
+    }
+
+    function render() {
+        const d = document.getElementById('data').value;
+        const l = document.getElementById('lista');
+        l.innerHTML = '';
+        if(!dados[d]) return;
+
+        const organizada = [...dados[d]].sort((a,b) => {
+            if(a.r !== b.r) return a.r.localeCompare(b.r, undefined, {numeric: true});
+            if(a.rua !== b.rua) return a.rua.localeCompare(b.rua);
+            if(a.q !== b.q) return a.q - b.q;
+            return a.l - b.l;
+        });
+
+        let uR = "";
+        organizada.forEach(i => {
+            if(i.r !== uR) { l.innerHTML += `<div class="rota-tag">${i.r}</div>`; uR = i.r; }
+            l.innerHTML += `<div class="deliv ${i.s?'done':''}">
+                <div class="info"><b>${i.c}</b><span>RUA: ${i.rua} - ${i.b}<br>QD: ${i.q} | LT: ${i.l} | N: ${i.n} | MINUTA: ${i.m}</span></div>
+                <div class="btns">
+                    <button class="b b-ck ${i.s?'active':''}" onclick="ck(${i.id})">✔</button>
+                    <button class="b b-del" onclick="del(${i.id})">🗑</button>
+                </div>
+            </div>`;
+        });
+    }
+
+    async function ck(id) {
+        const d = document.getElementById('data').value;
+        dados[d] = dados[d].map(i => i.id === id ? {...i, s: !i.s} : i);
+        await fetch(DB_URL, { method: 'PUT', body: JSON.stringify(dados) });
+        render();
+    }
+
+    async function del(id) {
+        if(!confirm("Excluir?")) return;
+        const d = document.getElementById('data').value;
+        dados[d] = dados[d].filter(i => i.id !== id);
+        await fetch(DB_URL, { method: 'PUT', body: JSON.stringify(dados) });
+        render();
+    }
+
+    function gerarPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('l', 'mm', 'a4');
+        const d = document.getElementById('data').value;
+        const lista = (dados[d] || []).sort((a,b) => a.r.localeCompare(b.r, undefined, {numeric: true}) || a.rua.localeCompare(b.rua) || a.q - b.q);
+        doc.text(`TRUCK UNLOADING WB - ${d}`, 14, 15);
+        doc.autoTable({
+            startY: 20,
+            head: [['ROTA', 'CLIENTE', 'BAIRRO', 'RUA', 'QD', 'LT', 'Nº', 'MINUTA']],
+            body: lista.map(i => [i.r, i.c, i.b, i.rua, i.q, i.l, i.n, i.m]),
+            styles: { fontSize: 8 }
+        });
+        doc.save(`TruckWB_${d}.pdf`);
+    }
+
+    load();
+    setInterval(load, 15000);
+</script>
+</body>
+</html>
